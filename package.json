@@ -1,0 +1,51 @@
+{
+  "name": "modelseed-mcp",
+  "version": "0.1.0",
+  "description": "Official Modelseed CLI & MCP Server for Claude Code, Codex CLI, Cursor & AI Agents — live models & pricing, RU/Global network doctor, balance & cache telemetry, SBP/Bybit/USDT payment links, scoped API key management, and 1-command client setup.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://modelseed.dev/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uniteonline/modelseed-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/uniteonline/modelseed-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "modelseed",
+    "claude-code",
+    "codex-cli",
+    "cursor",
+    "ai-gateway",
+    "openrouter-alternative",
+    "deepseek-api",
+    "claude-api",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "bin": {
+    "modelseed": "./bin/modelseed.mjs",
+    "modelseed-mcp": "./bin/modelseed-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "LICENSE",
+    "README.md",
+    "README.ru.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node bin/modelseed.mjs --help"
+  },
+  "dependencies": {}
+}
