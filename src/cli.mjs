@@ -3,7 +3,7 @@ import { createModelseedClient, loginWithBrowserOAuth } from './api.mjs';
 import { clearCredentials, maskSecret, resolveRuntimeConfig, saveCredentials } from './config.mjs';
 import { startStdioMcpServer } from './mcp-server.mjs';
 import { diagnoseNetwork } from './network.mjs';
-import { estimateWorkflowCost, fetchPublicPricing, filterModels, normalizeModelsFromPricing } from './pricing.mjs';
+import { estimateWorkflowCost, extractRubRate, fetchPublicPricing, filterModels, normalizeModelsFromPricing } from './pricing.mjs';
 import { applyMcpRegistration, buildClientConfig, buildMcpServerEntry } from './setup.mjs';
 import { PACKAGE_NAME, PACKAGE_VERSION, SUPPORTED_PAYMENT_METHODS } from './version.mjs';
 
@@ -85,8 +85,8 @@ MCP Server (Stdio JSON-RPC 2.0):
   modelseed mcp [--allow-key-creation] [--max-key-limit-usd 5] [--lang ru|en]
 
 Examples:
-  npx -y modelseed-mcp                     Start MCP server for Claude Code / Codex / Cursor
-  claude mcp add modelseed -- npx -y modelseed-mcp
+  npx -y github:uniteonline/modelseed-mcp                     Start MCP server for Claude Code / Codex / Cursor
+  claude mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
   modelseed doctor
   modelseed topup 5 --method sbp
   modelseed keys create n8n-bot --limit 3 --ttl 14
@@ -162,7 +162,7 @@ export async function runCli(argv, { env = process.env, fetcher = fetch, stdout 
   if (cmd === 'estimate') {
     const doc = await fetchPublicPricing({ fetcher });
     const all = normalizeModelsFromPricing(doc);
-    const rubRate = Number(doc?.fx?.rates?.RUB || doc?.rates?.RUB || 82);
+    const rubRate = extractRubRate(doc);
     const est = estimateWorkflowCost(all, {
       modelId: typeof flags.model === 'string' ? flags.model : (positionals[1] || 'claude-opus-5-5-kiro'),
       subagentModelId: typeof flags.subagent === 'string' ? flags.subagent : '',

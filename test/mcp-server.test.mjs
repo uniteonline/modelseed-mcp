@@ -8,12 +8,32 @@ const MOCK_PRICING = {
   models: [
     {
       id: 'claude-opus-5-5-kiro',
-      brand: 'anthropic',
+      brand: 'claude',
       kind: 'text',
       tariffs: [
         { componentLabel: { en: 'Input · no cache' }, usd: 0.2954, officialUSD: 5.0 },
         { componentLabel: { en: 'Output' }, usd: 1.4769 },
         { componentLabel: { en: 'Cache read' }, usd: 0.0148 },
+      ],
+    },
+    {
+      id: 'gpt-6.3-astra',
+      brand: 'gpt',
+      kind: 'text',
+      tariffs: [
+        { componentLabel: { en: 'Input · no cache' }, usd: 0.35, officialUSD: 2.0 },
+        { componentLabel: { en: 'Output' }, usd: 1.75 },
+        { componentLabel: { en: 'Cache read' }, usd: 0.035 },
+      ],
+    },
+    {
+      id: 'gemini-4-neon',
+      brand: 'gemini',
+      kind: 'text',
+      tariffs: [
+        { componentLabel: { en: 'Input · no cache' }, usd: 0.4081, officialUSD: 3.0 },
+        { componentLabel: { en: 'Output' }, usd: 2.0405 },
+        { componentLabel: { en: 'Cache read' }, usd: 0.0204 },
       ],
     },
     {
@@ -121,8 +141,26 @@ test('MCP initialize, tools/list, resources/list, and read tools work cleanly', 
     params: { name: 'list_models', arguments: { query: 'claude' } },
   });
   assert.equal(modelsRes.result.isError, false);
+  assert.equal(modelsRes.result.structuredContent.rubRate, 82.5);
   assert.equal(modelsRes.result.structuredContent.models[0].id, 'claude-opus-5-5-kiro');
   assert.equal(modelsRes.result.structuredContent.models[0].availableInAccount, true);
+
+  // Provider alias normalization against live pricing.json brand names (claude/gpt/gemini)
+  const anthropicRes = await core.handleRpcMessage({
+    jsonrpc: '2.0', id: 301, method: 'tools/call',
+    params: { name: 'list_models', arguments: { provider: 'anthropic' } },
+  });
+  assert.equal(anthropicRes.result.structuredContent.models[0].id, 'claude-opus-5-5-kiro');
+  const openaiRes = await core.handleRpcMessage({
+    jsonrpc: '2.0', id: 302, method: 'tools/call',
+    params: { name: 'list_models', arguments: { provider: 'openai' } },
+  });
+  assert.equal(openaiRes.result.structuredContent.models[0].id, 'gpt-6.3-astra');
+  const googleRes = await core.handleRpcMessage({
+    jsonrpc: '2.0', id: 303, method: 'tools/call',
+    params: { name: 'list_models', arguments: { provider: 'google' } },
+  });
+  assert.equal(googleRes.result.structuredContent.models[0].id, 'gemini-4-neon');
 
   const balRes = await core.handleRpcMessage({
     jsonrpc: '2.0', id: 4, method: 'tools/call',

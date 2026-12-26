@@ -92,14 +92,34 @@ export function normalizeModelsFromPricing(pricingDoc) {
   });
 }
 
+const PROVIDER_ALIASES = {
+  anthropic: 'claude',
+  openai: 'gpt',
+  google: 'gemini',
+  moonshot: 'kimi',
+  alibaba: 'qwen',
+  dashscope: 'qwen',
+  zhipu: 'glm',
+  zhipuai: 'glm',
+  bytedance: 'seedance',
+  doubao: 'seedance',
+};
+
 export function filterModels(models, { query = '', provider = '', category = '', maxInputUsd = null } = {}) {
   const q = String(query || '').trim().toLowerCase();
-  const p = String(provider || '').trim().toLowerCase();
+  const rawP = String(provider || '').trim().toLowerCase();
+  const p = PROVIDER_ALIASES[rawP] || rawP;
   const c = String(category || '').trim().toLowerCase();
   return models.filter((m) => {
     const hay = `${m.id} ${m.name} ${(m.aliases || []).join(' ')} ${m.provider}`.toLowerCase();
     if (q && !hay.includes(q)) return false;
-    if (p && !String(m.provider || '').toLowerCase().includes(p) && !String(m.id || '').toLowerCase().includes(p)) return false;
+    if (p) {
+      const mProv = String(m.provider || '').toLowerCase();
+      const mId = String(m.id || '').toLowerCase();
+      if (!mProv.includes(p) && !mId.includes(p) && (!rawP || (!mProv.includes(rawP) && !mId.includes(rawP)))) {
+        return false;
+      }
+    }
     if (c && String(m.category || '').toLowerCase() !== c) return false;
     if (maxInputUsd != null && Number.isFinite(Number(maxInputUsd))) {
       if (m.inputUsdPer1M == null || m.inputUsdPer1M > Number(maxInputUsd)) return false;

@@ -2,7 +2,7 @@ import readline from 'node:readline';
 import { createModelseedClient } from './api.mjs';
 import { resolveRuntimeConfig } from './config.mjs';
 import { diagnoseNetwork } from './network.mjs';
-import { estimateWorkflowCost, fetchPublicPricing, filterModels, normalizeModelsFromPricing } from './pricing.mjs';
+import { estimateWorkflowCost, extractRubRate, fetchPublicPricing, filterModels, normalizeModelsFromPricing } from './pricing.mjs';
 import { buildClientConfig, buildMcpServerEntry } from './setup.mjs';
 import { PACKAGE_NAME, PACKAGE_VERSION, SUPPORTED_PAYMENT_METHODS } from './version.mjs';
 
@@ -215,7 +215,7 @@ export function createMcpCore({ config, fetcher = fetch } = {}) {
         return {
           totalMatched: filtered.length,
           returned: items.length,
-          rubRate: Number(doc?.fx?.rates?.RUB || doc?.rates?.RUB || 82),
+          rubRate: extractRubRate(doc),
           models: items,
         };
       }
@@ -223,7 +223,7 @@ export function createMcpCore({ config, fetcher = fetch } = {}) {
       case 'estimate_cost': {
         const doc = await loadPricing();
         const all = normalizeModelsFromPricing(doc);
-        const rubRate = Number(doc?.fx?.rates?.RUB || doc?.rates?.RUB || 82);
+        const rubRate = extractRubRate(doc);
         return estimateWorkflowCost(all, {
           modelId: args.model_id,
           subagentModelId: args.subagent_model_id,

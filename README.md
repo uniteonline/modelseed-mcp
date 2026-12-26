@@ -22,12 +22,12 @@ Give Claude Code, Codex CLI, Cursor, Claude Desktop, and your own terminal live 
 
 ### Claude Code
 ```bash
-claude mcp add modelseed -- npx -y modelseed-mcp
+claude mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
 ```
 
 ### Codex CLI
 ```bash
-codex mcp add modelseed -- npx -y modelseed-mcp
+codex mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
 ```
 
 ### Cursor (`~/.cursor/mcp.json`) & Claude Desktop
@@ -36,7 +36,7 @@ codex mcp add modelseed -- npx -y modelseed-mcp
   "mcpServers": {
     "modelseed": {
       "command": "npx",
-      "args": ["-y", "modelseed-mcp"],
+      "args": ["-y", "github:uniteonline/modelseed-mcp"],
       "env": {
         "MODELSEED_LANG": "en"
       }
@@ -54,12 +54,12 @@ Download **[Modelseed Desktop](https://en.modelseed.dev/downloads/)**: it regist
 
 ```bash
 # Zero-login discovery & diagnostics
-npx -y modelseed-mcp doctor
-npx -y modelseed-mcp models --query claude
-npx -y modelseed-mcp estimate --model claude-opus-5-5-kiro --subagent DeepSeek-V4.1-Flash-1214
+npx -y github:uniteonline/modelseed-mcp doctor
+npx -y github:uniteonline/modelseed-mcp models --query claude
+npx -y github:uniteonline/modelseed-mcp estimate --model claude-opus-5-5-kiro --subagent DeepSeek-V4.1-Flash-1214
 
 # Or install globally for the short `modelseed` command
-npm i -g modelseed-mcp
+npm i -g github:uniteonline/modelseed-mcp
 
 # Sign in via browser PKCE OAuth (reuses Modelseed console auth)
 modelseed login

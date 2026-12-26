@@ -24,6 +24,10 @@ export function getDesktopBridgePaths(env = process.env) {
   if (env.MODELSEED_DESKTOP_BRIDGE) candidates.push(env.MODELSEED_DESKTOP_BRIDGE);
   if (process.platform === 'win32' && env.LOCALAPPDATA) {
     candidates.push(join(env.LOCALAPPDATA, 'Modelseed', 'mcp-bridge.json'));
+  } else if (process.platform === 'darwin') {
+    candidates.push(join(homedir(), 'Library', 'Application Support', 'Modelseed', 'mcp-bridge.json'));
+  } else {
+    candidates.push(join(env.XDG_DATA_HOME || join(homedir(), '.local', 'share'), 'Modelseed', 'mcp-bridge.json'));
   }
   candidates.push(join(homedir(), '.modelseed', 'desktop-bridge.json'));
   return candidates;

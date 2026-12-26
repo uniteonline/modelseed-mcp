@@ -5,7 +5,7 @@ import { DEFAULT_RU_API_ORIGIN } from './version.mjs';
 
 export function buildMcpServerEntry({
   command = 'npx',
-  args = ['-y', 'modelseed-mcp'],
+  args = ['-y', 'github:uniteonline/modelseed-mcp'],
   allowKeyCreation = false,
   maxKeyLimitUsd = 5,
   lang = 'ru',

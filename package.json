@@ -1,6 +1,6 @@
 {
   "name": "modelseed-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official Modelseed CLI & MCP Server for Claude Code, Codex CLI, Cursor & AI Agents — live models & pricing, RU/Global network doctor, balance & cache telemetry, SBP/Bybit/USDT payment links, scoped API key management, and 1-command client setup.",
   "license": "MIT",
   "type": "module",

@@ -26,12 +26,12 @@
 
 ### Claude Code
 ```bash
-claude mcp add modelseed -- npx -y modelseed-mcp
+claude mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
 ```
 
 ### Codex CLI
 ```bash
-codex mcp add modelseed -- npx -y modelseed-mcp
+codex mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
 ```
 
 ### Cursor (`~/.cursor/mcp.json`) и Claude Desktop
@@ -40,7 +40,7 @@ codex mcp add modelseed -- npx -y modelseed-mcp
   "mcpServers": {
     "modelseed": {
       "command": "npx",
-      "args": ["-y", "modelseed-mcp"],
+      "args": ["-y", "github:uniteonline/modelseed-mcp"],
       "env": {
         "MODELSEED_LANG": "ru"
       }
@@ -58,12 +58,12 @@ codex mcp add modelseed -- npx -y modelseed-mcp
 
 ```bash
 # Работает даже без регистрации и ключа
-npx -y modelseed-mcp doctor
-npx -y modelseed-mcp models --query claude --lang ru
-npx -y modelseed-mcp estimate --model claude-opus-5-5-kiro --subagent DeepSeek-V4.1-Flash-1214
+npx -y github:uniteonline/modelseed-mcp doctor
+npx -y github:uniteonline/modelseed-mcp models --query claude --lang ru
+npx -y github:uniteonline/modelseed-mcp estimate --model claude-opus-5-5-kiro --subagent DeepSeek-V4.1-Flash-1214
 
 # Глобальная установка короткой команды `modelseed`
-npm i -g modelseed-mcp
+npm i -g github:uniteonline/modelseed-mcp
 
 # Вход через браузер (PKCE OAuth — Яндекс ID, Google, GitHub, Telegram)
 modelseed login

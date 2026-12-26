@@ -22,6 +22,7 @@ export function buildAuthHeaders(config) {
   const headers = {
     Accept: 'application/json',
     Origin: config.consoleOrigin || DEFAULT_CONSOLE_ORIGIN,
+    'X-Modelseed-Surface': 'user',
   };
   if (config.authMode === 'session') {
     headers.Authorization = `Bearer ${config.accessToken}`;
