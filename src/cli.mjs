@@ -139,7 +139,9 @@ export async function runCli(argv, { env = process.env, fetcher = fetch, stdout 
     const doc = await fetchPublicPricing({ fetcher });
     const all = normalizeModelsFromPricing(doc);
     const matched = filterModels(all, {
-      query: typeof flags.query === 'string' ? flags.query : (positionals[1] || ''),
+      query: typeof flags.query === 'string'
+        ? flags.query
+        : (typeof flags.search === 'string' ? flags.search : (positionals[1] || '')),
       provider: typeof flags.provider === 'string' ? flags.provider : '',
       category: typeof flags.category === 'string' ? flags.category : '',
       maxInputUsd: flags['max-input-usd'] ? Number(flags['max-input-usd']) : null,
