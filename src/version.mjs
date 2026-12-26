@@ -1,5 +1,5 @@
 export const PACKAGE_NAME = 'modelseed-mcp';
-export const PACKAGE_VERSION = '0.1.1';
+export const PACKAGE_VERSION = '0.1.2';
 
 export const DEFAULT_CONSOLE_ORIGIN = 'https://console.modelseed.dev';
 export const DEFAULT_RU_API_ORIGIN = 'https://ruapi.modelseed.dev';

@@ -1,0 +1,273 @@
+{
+  "author": "uniteonline",
+  "authorUrl": "https://github.com/uniteonline",
+  "description": "Official Modelseed CLI & MCP Server for Claude Code, Codex CLI, Cursor & AI Agents — live models & pricing, RU/Global network doctor, balance & cache telemetry, SBP/Bybit/USDT payment links, scoped API key management, and 1-command client setup.",
+  "homepage": "https://modelseed.dev/mcp/",
+  "identifier": "uniteonline-modelseed-mcp",
+  "name": "modelseed-mcp",
+  "prompts": [
+    {
+      "name": "connect_modelseed",
+      "description": "Step-by-step assistant workflow to diagnose network route (ruapi vs api) and connect Claude Code, Codex CLI, or Cursor to Modelseed.",
+      "arguments": [
+        {
+          "name": "client",
+          "description": "Target tool: claude, codex, cursor, or antigravity",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "optimize_agent_spend",
+      "description": "Analyze your recent Modelseed usage and recommend a Main + Subagent model split to cut token bills 3-4x.",
+      "arguments": []
+    }
+  ],
+  "resources": [
+    {
+      "name": "Modelseed Live Pricing Catalog",
+      "uri": "modelseed://pricing/catalog",
+      "description": "Live JSON catalog of all Modelseed models with USD/RUB per-1M pricing and Prompt Cache rates.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "Modelseed Account Status",
+      "uri": "modelseed://account/status",
+      "description": "Current authenticated Modelseed balance, account group, and 7-day usage summary.",
+      "mimeType": "application/json"
+    }
+  ],
+  "tags": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "modelseed",
+    "claude-code",
+    "codex-cli",
+    "cursor",
+    "ai-gateway",
+    "openrouter-alternative",
+    "deepseek-api",
+    "claude-api",
+    "cli"
+  ],
+  "tools": [
+    {
+      "name": "list_models",
+      "description": "List Modelseed AI models with live USD & RUB per-1M token pricing, Prompt Cache read discounts, and context windows. Works without authentication; if logged in, highlights models available to your account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional search substring (e.g. \"claude\", \"deepseek\", \"gpt\", \"gemini\", \"seedream\")."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Optional provider/family filter (e.g. \"anthropic\", \"openai\", \"deepseek\", \"google\")."
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional category filter (e.g. \"text\", \"image\", \"video\")."
+          },
+          "max_input_usd": {
+            "type": "number",
+            "description": "Optional max input price in USD per 1M tokens."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max rows to return (default 25, max 80)."
+          }
+        }
+      }
+    },
+    {
+      "name": "estimate_cost",
+      "description": "Estimate token spend for a single model or a Main + Subagent split (e.g. claude-opus-5-5-kiro + DeepSeek-V4.1-Flash-1214) using live Modelseed prices and Prompt Cache hit ratio.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "description": "Primary flagship model ID (e.g. \"claude-opus-5-5-kiro\", \"gpt-6.3-astra\")."
+          },
+          "subagent_model_id": {
+            "type": "string",
+            "description": "Optional lightweight subagent model ID (e.g. \"DeepSeek-V4.1-Flash-1214\", \"gpt-6.2-sol\")."
+          },
+          "input_tokens": {
+            "type": "number",
+            "description": "Total input tokens (default 1000000)."
+          },
+          "output_tokens": {
+            "type": "number",
+            "description": "Total output tokens (default 100000)."
+          },
+          "cache_hit_ratio": {
+            "type": "number",
+            "description": "Prompt Cache hit rate 0..0.99 (default 0.85)."
+          },
+          "subagent_share": {
+            "type": "number",
+            "description": "Fraction of tokens handled by subagent 0..0.95 (default 0.75)."
+          }
+        }
+      }
+    },
+    {
+      "name": "diagnose_connection",
+      "description": "Run Modelseed 24 KB anti-throttle probes against ruapi.modelseed.dev (Russia Direct, no VPN) and api.modelseed.dev (Global EU), check GeoIP, detect Claude Code / Codex env conflicts, and optionally test your API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_balance",
+      "description": "Fetch live Modelseed account balance (available credits & USD, total spent, account group) or scoped API key remaining quota.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_usage_summary",
+      "description": "Get Modelseed usage telemetry for the last 1–30 days: today spend, total spend, daily burn rate, request count, and top models breakdown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "description": "Number of days to aggregate (1..30, default 7)."
+          }
+        }
+      }
+    },
+    {
+      "name": "create_payment_link",
+      "description": "Generate an official Modelseed hosted top-up checkout URL (SBP/RU cards via Lava, Bybit Pay 0% fee, USDT via Coinso/NOWPayments, or Binance Pay). Safe by design: never charges automatically — user opens the link to complete payment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amount_usd": {
+            "type": "number",
+            "description": "Top-up amount in USD (1..1000; 1 USD = 1,000 credits)."
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "sbp",
+              "lava",
+              "bybit",
+              "usdt",
+              "coinso",
+              "nowpayments",
+              "binance"
+            ],
+            "description": "Payment channel: sbp (Lava SBP/RU cards), lava, bybit (0% fee), usdt, coinso, nowpayments, binance."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ru",
+              "en"
+            ],
+            "description": "Checkout page language (default follows server lang)."
+          }
+        },
+        "required": [
+          "amount_usd"
+        ]
+      }
+    },
+    {
+      "name": "list_api_keys",
+      "description": "List your Modelseed API keys with masked previews, remaining quota caps, model restrictions, and expiry dates (never exposes full secret keys).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Page number (default 1)."
+          },
+          "size": {
+            "type": "integer",
+            "description": "Items per page (default 20, max 100)."
+          }
+        }
+      }
+    },
+    {
+      "name": "create_api_key",
+      "description": "Create a scoped Modelseed API key (DISABLED by default for prompt-injection safety — pass --allow-key-creation or enable in Modelseed Desktop Plugins to activate).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Human-readable key label (1–50 chars, e.g. \"ci-smoke\" or \"n8n-bot\")."
+          },
+          "limit_usd": {
+            "type": "number",
+            "description": "Hard spending cap in USD (required in MCP mode, max 5)."
+          },
+          "ttl_days": {
+            "type": "number",
+            "description": "Expiration in days (default 7, max 90 in MCP mode)."
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional allowlist of model IDs this key may call."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "get_client_config",
+      "description": "Generate ready-to-paste Modelseed configuration (Base URL, env vars, TOML, MCP snippet) for Claude Code, Codex CLI, Cursor, Claude Desktop, or Antigravity (agy).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "type": "string",
+            "enum": [
+              "claude",
+              "codex",
+              "cursor",
+              "claude-desktop",
+              "antigravity"
+            ],
+            "description": "Target AI coding client."
+          },
+          "route": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "ru",
+              "global"
+            ],
+            "description": "Endpoint preference: auto (probe), ru (ruapi.modelseed.dev), or global (api.modelseed.dev)."
+          },
+          "main_model": {
+            "type": "string",
+            "description": "Primary model ID (default claude-opus-5-5-kiro / gpt-6.3-astra)."
+          },
+          "subagent_model": {
+            "type": "string",
+            "description": "Subagent model ID for Claude Code (default DeepSeek-V4.1-Flash-1214)."
+          }
+        },
+        "required": [
+          "client"
+        ]
+      }
+    }
+  ],
+  "version": "0.1.2"
+}
