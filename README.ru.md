@@ -1,8 +1,10 @@
 # Modelseed MCP Server & CLI
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/modelseed-mcp.svg?color=10b981)](https://www.npmjs.com/package/modelseed-mcp)
 [![Node.js >= 18.18](https://img.shields.io/badge/Node.js-%3E%3D18.18-10b981.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/зависимости-0-0ea5e9.svg)](#)
+[![Modelseed MCP server](https://glama.ai/mcp/servers/uniteonline/modelseed-mcp/badges/score.svg)](https://glama.ai/mcp/servers/uniteonline/modelseed-mcp)
 
 **Официальный CLI и MCP-сервер (Model Context Protocol) без единой внешней зависимости для единого AI API-шлюза [Modelseed](https://modelseed.dev/mcp/).**
 
@@ -26,12 +28,12 @@
 
 ### Claude Code
 ```bash
-claude mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
+claude mcp add modelseed -- npx -y modelseed-mcp
 ```
 
 ### Codex CLI
 ```bash
-codex mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
+codex mcp add modelseed -- npx -y modelseed-mcp
 ```
 
 ### Cursor (`~/.cursor/mcp.json`) и Claude Desktop
@@ -40,7 +42,7 @@ codex mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
   "mcpServers": {
     "modelseed": {
       "command": "npx",
-      "args": ["-y", "github:uniteonline/modelseed-mcp"],
+      "args": ["-y", "modelseed-mcp"],
       "env": {
         "MODELSEED_LANG": "ru"
       }
@@ -48,6 +50,9 @@ codex mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
   }
 }
 ```
+
+### Онлайн-проверка на Glama
+Страница сервера на **[Glama MCP Registry](https://glama.ai/mcp/servers/uniteonline/modelseed-mcp)** — можно изучить список инструментов и протестировать сервер онлайн через [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ### На Windows проще через Modelseed Desktop
 Скачайте **[Modelseed Desktop](https://modelseed.dev/downloads/)**: клиент сам регистрирует `modelseed-mcp` в Claude Code, Codex и Cursor в 1 клик, устанавливает CLI `modelseed` в `PATH`, автоматически передаёт ваш вход (без повторной авторизации) и даёт встроенного ИИ-ассистента **Алиса**, который пошагово подключает Claude Code / Codex и выпускает ключи по нажатию кнопки.

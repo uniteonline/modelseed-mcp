@@ -1,8 +1,10 @@
 # Modelseed MCP Server & CLI
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/modelseed-mcp.svg?color=10b981)](https://www.npmjs.com/package/modelseed-mcp)
 [![Node.js >= 18.18](https://img.shields.io/badge/Node.js-%3E%3D18.18-10b981.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-0ea5e9.svg)](#)
+[![Modelseed MCP server](https://glama.ai/mcp/servers/uniteonline/modelseed-mcp/badges/score.svg)](https://glama.ai/mcp/servers/uniteonline/modelseed-mcp)
 
 **Official zero-dependency CLI & Model Context Protocol (MCP) server for [Modelseed AI API](https://en.modelseed.dev/mcp/).**
 
@@ -22,12 +24,12 @@ Give Claude Code, Codex CLI, Cursor, Claude Desktop, and your own terminal live 
 
 ### Claude Code
 ```bash
-claude mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
+claude mcp add modelseed -- npx -y modelseed-mcp
 ```
 
 ### Codex CLI
 ```bash
-codex mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
+codex mcp add modelseed -- npx -y modelseed-mcp
 ```
 
 ### Cursor (`~/.cursor/mcp.json`) & Claude Desktop
@@ -36,7 +38,7 @@ codex mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
   "mcpServers": {
     "modelseed": {
       "command": "npx",
-      "args": ["-y", "github:uniteonline/modelseed-mcp"],
+      "args": ["-y", "modelseed-mcp"],
       "env": {
         "MODELSEED_LANG": "en"
       }
@@ -44,6 +46,15 @@ codex mcp add modelseed -- npx -y github:uniteonline/modelseed-mcp
   }
 }
 ```
+
+### Try Online on Glama
+Explore **[Modelseed MCP on Glama](https://glama.ai/mcp/servers/uniteonline/modelseed-mcp)** before installing:
+- browse the server's tools, schemas, and quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+<a href="https://glama.ai/mcp/servers/uniteonline/modelseed-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/uniteonline/modelseed-mcp/badge" alt="Modelseed MCP server" />
+</a>
 
 ### Prefer a GUI on Windows?
 Download **[Modelseed Desktop](https://en.modelseed.dev/downloads/)**: it registers `modelseed-mcp` into Claude Code, Codex, and Cursor in 1 click, installs the `modelseed` CLI to your `PATH`, shares your desktop session automatically (no second login), and includes the built-in **Alice AI** onboarding assistant.
@@ -54,12 +65,12 @@ Download **[Modelseed Desktop](https://en.modelseed.dev/downloads/)**: it regist
 
 ```bash
 # Zero-login discovery & diagnostics
-npx -y github:uniteonline/modelseed-mcp doctor
-npx -y github:uniteonline/modelseed-mcp models --query claude
-npx -y github:uniteonline/modelseed-mcp estimate --model claude-opus-5-5-kiro --subagent DeepSeek-V4.1-Flash-1214
+npx -y modelseed-mcp doctor
+npx -y modelseed-mcp models --query claude
+npx -y modelseed-mcp estimate --model claude-opus-5-5-kiro --subagent DeepSeek-V4.1-Flash-1214
 
 # Or install globally for the short `modelseed` command
-npm i -g github:uniteonline/modelseed-mcp
+npm i -g modelseed-mcp
 
 # Sign in via browser PKCE OAuth (reuses Modelseed console auth)
 modelseed login
