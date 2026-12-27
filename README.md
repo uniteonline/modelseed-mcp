@@ -5,6 +5,8 @@
 [![Node.js >= 18.18](https://img.shields.io/badge/Node.js-%3E%3D18.18-10b981.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-0ea5e9.svg)](#)
 [![Modelseed MCP server](https://glama.ai/mcp/servers/uniteonline/modelseed-mcp/badges/score.svg)](https://glama.ai/mcp/servers/uniteonline/modelseed-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-uniteonline-modelseed-mcp-1634e120/badge.svg)](https://www.tensorblock.co/mcp/servers/github-uniteonline-modelseed-mcp-1634e120)
+
 
 **Official zero-dependency CLI & Model Context Protocol (MCP) server for [Modelseed AI API](https://en.modelseed.dev/mcp/).**
 
